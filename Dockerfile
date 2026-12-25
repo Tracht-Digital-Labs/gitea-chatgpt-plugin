@@ -26,6 +26,8 @@ COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/build-info.json ./build-info.json
 COPY --chown=node:node package.json ./
 COPY --chown=node:node plugin/assets ./plugin/assets
+# The pinned base image can lag behind Alpine security fixes.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn* \
     && mkdir /app/data && chown node:node /app/data
 USER node
